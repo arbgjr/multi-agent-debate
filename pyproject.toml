@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "multi-agent-debate"
+version = "0.1.0"
+description = "Multi-Agent Debate - Formal debate protocol with Bayesian consensus for AI systems"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Armando Jr", email = "arbgjr@gmail.com" }]
+keywords = [
+    "multi-agent",
+    "debate",
+    "consensus",
+    "bayesian",
+    "llm",
+    "ai",
+    "reasoning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.24.0", "pytest-cov>=4.1.0", "ruff>=0.6.0"]
+
+[project.urls]
+Homepage = "https://github.com/arbgjr/multi-agent-debate"
+Documentation = "https://github.com/arbgjr/multi-agent-debate#readme"
+Repository = "https://github.com/arbgjr/multi-agent-debate"
+Issues = "https://github.com/arbgjr/multi-agent-debate/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/multi_agent_debate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --cov=src/multi_agent_debate --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "N", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "F403", "F405"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
